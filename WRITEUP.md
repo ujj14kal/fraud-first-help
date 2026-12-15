@@ -2,7 +2,7 @@
 
 **Help in the first hour after an online scam, in English, Hindi and Hinglish.**
 
-- **Model (open weights):** Hugging Face `ujj14kal/fraud-first-help-gpt-oss-20b` · Kaggle: KAGGLE_LINK
+- **Model (open weights):** Hugging Face `ujj14kal/fraud-first-help-gpt-oss-20b` · Kaggle `ujj14kal/fraud-first-help-gpt-oss-20b-lora`
 - **Chat page:** huggingface.co/spaces/ujj14kal/fraud-first-help
 - **Code, data and tests:** github.com/ujj14kal/fraud-first-help
 
