@@ -95,7 +95,8 @@ The questions are synthetic. They were written with AI tools and Adaption's gene
 ```python
 from transformers import AutoModelForCausalLM, AutoTokenizer
 from peft import PeftModel
-base = AutoModelForCausalLM.from_pretrained("openai/gpt-oss-20b", torch_dtype="auto", device_map="auto")
+# bf16 copy of gpt-oss-20b, the same weights Adaption trained on; this is what the chat page uses
+base = AutoModelForCausalLM.from_pretrained("unsloth/gpt-oss-20b-BF16", torch_dtype="auto", device_map="auto")
 model = PeftModel.from_pretrained(base, "ujj14kal/fraud-first-help-gpt-oss-20b")
 tok = AutoTokenizer.from_pretrained("openai/gpt-oss-20b")
 msgs = [{"role": "user", "content": "bhai upi se 5000 kat gaye, kisi ne QR bheja tha"}]
