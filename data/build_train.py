@@ -27,7 +27,7 @@ def english_sentence(text):
     return False
 
 
-Reviewed and rejected: refuses a legitimate gas delivery code; implies an OTP is told to a shopkeeper;
+# Reviewed and rejected: refuses a legitimate gas delivery code; implies an OTP is told to a shopkeeper;
 # invents a code nobody mentioned (bike service, DTDC); wrong word (cable bill); a word in Hindi script (Meesho).
 SOURCES = set((ROOT / "data/rejected_sources.txt").read_text().splitlines())
 REJECTED = ("gas cylinder delivery wala DAC code maang raha hai", "ration card ka ekyc dukaan pe hua", "bike ki service honda showroom pe",

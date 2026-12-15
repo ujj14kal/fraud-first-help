@@ -2,7 +2,7 @@
 
 Dataset id 670f021e-f531-4868-9749-b71ec56e4dec (5,000 prompt/response pairs), which trained the final
 gpt-oss-20b adapter (AutoScientist run d9b3d19a). Visualize chat: ed1819df-ded2-4b96-b564-01329e4cc422.
-Run 15 Dec 2026. Charts saved in the app under Measure: Custom charts. Cost: 0 credits (balance 1,113 before and after).
+Run 15 Dec 2026. Charts saved in the app under Measure: Custom charts.
 
 ## Languages
 | Language | Prompts | Share |

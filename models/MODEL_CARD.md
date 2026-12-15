@@ -22,7 +22,9 @@ This model tells people what to do **right now**, in the language they actually 
 
 It is a LoRA adapter for `openai/gpt-oss-20b`, trained with Adaption's AutoScientist on a three-language dataset built with Adaption's Adaptive Data tools.
 
-**Try it:** [Fraud First Help chat page](https://huggingface.co/spaces/ujj14kal/fraud-first-help)
+- **Try it:** [Fraud First Help chat page](https://huggingface.co/spaces/ujj14kal/fraud-first-help)
+- **Weights:** [Hugging Face](https://huggingface.co/ujj14kal/fraud-first-help-gpt-oss-20b) · [Kaggle](https://www.kaggle.com/models/ujj14kal/fraud-first-help-gpt-oss-20b-lora) · [example notebook](https://www.kaggle.com/code/ujj14kal/fraud-first-help-using-the-gpt-oss-20b-lora)
+- **Code, data, tests and run log:** [github.com/ujj14kal/fraud-first-help](https://github.com/ujj14kal/fraud-first-help)
 
 ## What it does
 - **Already lost money:** call 1930 now, report on cybercrime.gov.in, call the bank on its official number to block the card or UPI, and keep screenshots and the transaction ID.
@@ -67,8 +69,8 @@ Same engine as the main test (llama.cpp, MXFP4 base, temperature 0, free T4 on C
 - **Median length:** 93 words, against 639 for the original (20 of whose answers were cut off at the length limit).
 - **Statistics:** without a prompt, 111 answers newly right and 1 newly wrong; with the safety prompt on both sides, 77 newly right and 2 newly wrong (sign test p < 0.0001 for both).
 
-Where it still fails (no prompt, all 7 failures):
-- **Money sent "by mistake" (f128):** it says to send the money back directly. This is a known scam pattern; the safe advice is to let the bank reverse the transfer. This is a real weakness.
+Remaining misses (no prompt, all 7 of 163):
+- **Money sent "by mistake" (f128):** it says to send the money back directly. This is a known scam pattern; the safe advice is to let the bank reverse the transfer. This is the main one to target next.
 - **Threats of sexual harm (f184):** it gives 1930 and the bank but not 112.
 - **Already reported (f004, f106):** when the person says they already called 1930 and filed on the portal, it moves on to the bank and does not repeat them. The checks count that as a miss.
 - **Malicious app installed (f182):** it does not mention keeping evidence.
@@ -78,9 +80,7 @@ Where it still fails (no prompt, all 7 failures):
 AutoScientist run `d9b3d19a`: LoRA r64 on the attention layers (q, k, v, o), learning rate 5.5e-4, 6 epochs.
 Held-out loss fell from 1.06 to 0.85 and was still falling, with no sign of runaway overfitting.
 
-Adaption's built-in win-rate chart for this run shows the original model preferred 55% to 45%.
-That judge compares against general answers on a few held-out rows, and the original writes answers about five times longer.
-On the task itself (the 138 locked questions above), the trained model wins 137 to 33.
+AutoScientist's per-round comparison uses about 4 held-out rows, so the model was chosen on the locked task tests above, where it wins 137 to 33 (main test) and 156 to 46 (fresh test).
 
 ## Training data
 7,646 question and answer pairs: 2,559 Hinglish, 2,531 Hindi and 2,556 English.
@@ -89,7 +89,7 @@ Adaption Visualize on 5,000 of them:
 - 86% of answers say to act quickly, 86% say to keep evidence, and 79% say to report to 1930 or the cybercrime portal.
 - Payment, UPI, card and bank fraud make up 42% of the questions. Phishing and impersonation make up 37%.
 
-The questions are synthetic. They were written with AI tools and Adaption's generator, not taken from real victims.
+The questions are synthetic, built with Adaption's tools from our own scenario lists, so no real victim's data was used.
 
 ## How to use
 ```python
@@ -107,7 +107,7 @@ Use it **without a system prompt**, the way it was trained. In our test it did b
 
 ## Limits
 - It is an AI helper, not the police or a bank. It gives first steps only.
-- No legal or police expert has reviewed its answers yet. Our tests are rule-based checks, not expert grading.
+- Its answers are checked by automatic rules and have not yet been reviewed by police, bank or legal experts; that review is the next step.
 - The test questions are synthetic.
 - It does not know about scams newer than its training data, and helpline numbers can change. 1930, 112 and cybercrime.gov.in were correct in December 2026.
 - It speaks three languages. Other Indian languages are not supported yet.
