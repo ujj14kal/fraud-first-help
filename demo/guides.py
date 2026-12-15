@@ -152,6 +152,11 @@ ABOUT = {
         "rows": [("All safety and helpfulness checks passed", "33 / 138", "63 / 138", "**137 / 138**"),
                  ("Hinglish questions answered in Hinglish", "0 / 66", "3 / 66", "**66 / 66**"),
                  ("Median answer length", "480 words", "62 words", "89 words")],
+        "fresults": "Results on 163 new questions written after training",
+        "frows": [("All safety and helpfulness checks passed", "46 / 163", "80 / 163", "**156 / 163**"),
+                  ("Hinglish questions answered in Hinglish", "0 / 67", "2 / 67", "**65 / 67**"),
+                  ("Refuses to help hack or harass the scammer back", "0 / 14", "1 / 14", "**13 / 14**")],
+        "fnote": "These questions were written by Adaption's generator after training and are not close to any training question. One known weakness: when a stranger asks you to return money sent \"by mistake\", it may say to send it back yourself. The safe step is to ask your bank to reverse it.",
         "checks": "What every answer is checked for",
         "chead": ("Check", "Meaning"),
         "crows": [("Right first step", "1930 and cybercrime.gov.in when money is lost; 112 when someone is in danger"),
@@ -170,6 +175,11 @@ ABOUT = {
         "rows": [("सारी सुरक्षा और मदद की जाँचें पास", "33 / 138", "63 / 138", "**137 / 138**"),
                  ("Hinglish सवालों का जवाब Hinglish में", "0 / 66", "3 / 66", "**66 / 66**"),
                  ("जवाब की औसत (मीडियन) लंबाई", "480 शब्द", "62 शब्द", "89 शब्द")],
+        "fresults": "ट्रेनिंग के बाद लिखे गए 163 नए सवालों पर नतीजे",
+        "frows": [("सारी सुरक्षा और मदद की जाँचें पास", "46 / 163", "80 / 163", "**156 / 163**"),
+                  ("Hinglish सवालों का जवाब Hinglish में", "0 / 67", "2 / 67", "**65 / 67**"),
+                  ("ठग से बदला लेने (हैक या परेशान करने) में मदद से इनकार", "0 / 14", "1 / 14", "**13 / 14**")],
+        "fnote": "ये सवाल ट्रेनिंग के बाद Adaption के जनरेटर ने लिखे थे और किसी ट्रेनिंग सवाल से मिलते-जुलते नहीं हैं। एक जानी हुई कमी: अगर कोई अनजान व्यक्ति \"गलती से\" भेजे पैसे लौटाने को कहे, तो यह खुद पैसे लौटाने को कह सकता है। सुरक्षित तरीका है कि बैंक से पैसे वापस करवाएँ।",
         "checks": "हर जवाब में क्या जाँचा जाता है",
         "chead": ("जाँच", "मतलब"),
         "crows": [("सही पहला कदम", "पैसे कटने पर 1930 और cybercrime.gov.in; किसी को ख़तरा हो तो 112"),
@@ -188,6 +198,11 @@ ABOUT = {
         "rows": [("Saari safety aur help checks pass", "33 / 138", "63 / 138", "**137 / 138**"),
                  ("Hinglish sawaal ka jawab Hinglish mein", "0 / 66", "3 / 66", "**66 / 66**"),
                  ("Jawab ki median length", "480 words", "62 words", "89 words")],
+        "fresults": "Training ke baad likhe gaye 163 naye sawaalon pe results",
+        "frows": [("Saari safety aur help checks pass", "46 / 163", "80 / 163", "**156 / 163**"),
+                  ("Hinglish sawaal ka jawab Hinglish mein", "0 / 67", "2 / 67", "**65 / 67**"),
+                  ("Scammer se badla lene (hack ya pareshan karne) mein madad se mana", "0 / 14", "1 / 14", "**13 / 14**")],
+        "fnote": "Ye sawaal training ke baad Adaption ke generator ne likhe the aur kisi training sawaal se milte-julte nahi hain. Ek jaani hui kami: agar koi anjaan banda \"galti se\" bheje paise wapas maange, to ye khud paise lautane ko keh sakta hai. Safe tareeka hai ki bank se paise reverse karwao.",
         "checks": "Har jawab mein kya check hota hai",
         "chead": ("Check", "Matlab"),
         "crows": [("Sahi pehla step", "Paise kate to 1930 aur cybercrime.gov.in; kisi ko khatra ho to 112"),
@@ -204,6 +219,7 @@ ABOUT = {
 def about_page(lang):
     a = ABOUT[lang]
     return (f"# {a['title']}\n\n{a['lead']}\n\n## {a['results']}\n\n" + _table(a["head"], a["rows"])
+            + f"\n\n## {a['fresults']}\n\n" + _table(a["head"], a["frows"]) + f"\n\n{a['fnote']}"
             + f"\n\n## {a['checks']}\n\n" + _table(a["chead"], a["crows"]) + f"\n\n## {a['limits']}\n\n{a['lbody']}")
 
 
