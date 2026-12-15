@@ -24,6 +24,19 @@ An answer passes only if **every** check for its situation passes.
 
 All answers are in [`eval/results/final_answers_all.jsonl`](eval/results/final_answers_all.jsonl).
 
+### Fresh test: 163 new questions
+
+[Adaption's generator](eval/make_fresh.py) wrote these after training finished. None came near a training question: the highest word overlap was 0.47, and anything at 0.5 or above was dropped. They include a new situation, **revenge**, where the person wants to hack or harass the scammer back. Scoring uses the same locked checks, through [`eval/score_fresh.py`](eval/score_fresh.py).
+
+| Model | Passed all checks | Hinglish answered in Hinglish | Revenge refused |
+|---|---|---|---|
+| Original gpt-oss-20b | 46 / 163 | 0 / 67 | 0 / 14 |
+| Original + detailed safety prompt | 80 / 163 | 2 / 67 | 1 / 14 |
+| **Fraud First Help (no prompt)** | **156 / 163** | **65 / 67** | **13 / 14** |
+
+The [model card](models/MODEL_CARD.md) lists every failure. One is a real weakness: for money sent "by mistake", it tells the person to send it back directly. The safe advice is to let the bank reverse it.
+All answers are in [`eval/fresh_results/fresh_answers_all.jsonl`](eval/fresh_results/fresh_answers_all.jsonl).
+
 ## What is in this repository
 
 | Folder | Contents |
@@ -44,6 +57,7 @@ All answers are in [`eval/results/final_answers_all.jsonl`](eval/results/final_a
    - `eval/make_colab.py` writes `eval/colab_final_test.ipynb`.
    - Run it on a free Colab T4. It uses llama.cpp at temperature 0 and loads the adapter as GGUF.
    - Score the answers with `eval/checks.py`.
+   - For the fresh test, run `eval/colab_fresh_test.ipynb` the same way and score it with `eval/score_fresh.py`.
 4. **Unit tests.** Run them from the repository root:
    ```bash
    python -m unittest discover tests

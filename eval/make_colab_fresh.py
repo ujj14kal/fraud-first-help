@@ -42,6 +42,17 @@ def extract(archive, dest):
 def setup():
     from google.colab import files
     assert subprocess.run(["nvidia-smi"], capture_output=True).returncode == 0, "No GPU: Runtime > Change runtime type > T4 GPU"
+    # The model file can also arrive in parts (ffh_part_aa, ab, ...) uploaded through the Files pane: join and verify them.
+    parts = sorted(glob.glob(f"{DIR}/ffh_part_*"))
+    if parts and not glob.glob(f"{DIR}/adaption_gpt_oss_20b_*.tgz"):
+        import hashlib
+        out = f"{DIR}/adaption_gpt_oss_20b_fraud_first_response_3la_d9b3d19a.tgz"
+        with open(out, "wb") as w:
+            for part in parts:
+                w.write(open(part, "rb").read())
+        digest = hashlib.sha256(open(out, "rb").read()).hexdigest()
+        assert digest == "b1567ed800fbcaf842ba3d8df51eb004c23fcb6b11575a755fc8774d51564645", f"joined file is wrong ({len(parts)} parts, {digest})"
+        print("joined", len(parts), "parts, checksum OK", flush=True)
     missing = [a for _, a, _ in MODELS.values() if not glob.glob(f"{DIR}/{a}")]
     if missing:
         print("Choose this file from the project's models folder:", missing)
