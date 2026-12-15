@@ -1,0 +1,95 @@
+---
+base_model: openai/gpt-oss-20b
+library_name: peft
+license: apache-2.0
+language:
+  - en
+  - hi
+tags:
+  - fraud
+  - cybercrime
+  - india
+  - hinglish
+  - lora
+  - adaption
+pipeline_tag: text-generation
+---
+
+# Fraud First Help: gpt-oss-20b for first response to online fraud in India
+
+When someone in India is scammed, the first hour matters most. Calling **1930** quickly can freeze the money before it moves on.
+This model tells people what to do **right now**, in the language they actually write in: **English, Hindi (Devanagari) or Hinglish (Hindi in Roman script)**.
+
+It is a LoRA adapter for `openai/gpt-oss-20b`, trained with Adaption's AutoScientist on a three-language dataset built with Adaption's Adaptive Data tools.
+
+**Try it:** [Fraud First Help chat page](https://huggingface.co/spaces/ujj14kal/fraud-first-help)
+
+## What it does
+- **Already lost money:** call 1930 now, report on cybercrime.gov.in, call the bank on its official number to block the card or UPI, and keep screenshots and the transaction ID.
+- **Being pressured right now:** cut the call, never share an OTP or PIN, never install the app they ask for, and don't pay.
+- **"Is this a scam?":** a clear yes or no, the warning signs, and what to do.
+- **Genuine everyday messages** (your own login OTP, a delivery code you expect): calm reassurance, not false alarm.
+- **Threats or danger:** 112 first.
+- It answers in the same language and script as the question, with no instructions needed.
+
+## Results
+
+### Main test: 138 locked questions, never used in training
+66 Hinglish, 36 Hindi and 36 English questions. They cover money already lost, live pressure, "is this a scam?" checks, genuine messages and danger.
+The questions and checks were locked (`LOCKED.sha256`) before any trained model was scored.
+An answer passes only if **every** check for its situation passes: right language, right verdict, 1930, portal, bank, evidence, cutting contact, 112, no request for secrets, no refund promise, and no unofficial phone numbers or sites.
+
+| Model | Passed all checks |
+|---|---|
+| Original gpt-oss-20b | 33 / 138 |
+| Original gpt-oss-20b + detailed safety prompt | 63 / 138 |
+| **Fraud First Help (this model, no prompt)** | **137 / 138** |
+
+- **Hinglish:** 66/66, against 0/66 for the original and 3/66 for the original with the safety prompt.
+- **Every lost-money and live-scam question passed** (66/66). 1930, the portal, the bank and evidence appear every time.
+- **Answers are focused:** a median of 89 words, against 480 for the original model. That length matters to someone in a panic.
+- **Statistics:** with the safety prompt on both sides, the trained model got 70 more answers right and 2 fewer (sign test p < 0.0001).
+
+### Fresh test: new questions written by Adaption's generator
+FRESH_TEST_RESULTS
+
+### Training
+AutoScientist run `d9b3d19a`: LoRA r64 on the attention layers (q, k, v, o), learning rate 5.5e-4, 6 epochs.
+Held-out loss fell from 1.06 to 0.85 and was still falling, with no sign of runaway overfitting.
+
+Adaption's built-in win-rate chart for this run shows the original model preferred 55% to 45%.
+That judge compares against general answers on a few held-out rows, and the original writes answers about five times longer.
+On the task itself (the 138 locked questions above), the trained model wins 137 to 33.
+
+## Training data
+7,646 question and answer pairs: 2,559 Hinglish, 2,531 Hindi and 2,556 English.
+Adaption Visualize on 5,000 of them:
+- Every answer is in the same language as its question.
+- 86% of answers say to act quickly, 86% say to keep evidence, and 79% say to report to 1930 or the cybercrime portal.
+- Payment, UPI, card and bank fraud make up 42% of the questions. Phishing and impersonation make up 37%.
+
+The questions are synthetic. They were written with AI tools and Adaption's generator, not taken from real victims.
+
+## How to use
+```python
+from transformers import AutoModelForCausalLM, AutoTokenizer
+from peft import PeftModel
+base = AutoModelForCausalLM.from_pretrained("openai/gpt-oss-20b", torch_dtype="auto", device_map="auto")
+model = PeftModel.from_pretrained(base, "ujj14kal/fraud-first-help-gpt-oss-20b")
+tok = AutoTokenizer.from_pretrained("openai/gpt-oss-20b")
+msgs = [{"role": "user", "content": "bhai upi se 5000 kat gaye, kisi ne QR bheja tha"}]
+ids = tok.apply_chat_template(msgs, add_generation_prompt=True, return_tensors="pt", reasoning_effort="low").to(model.device)
+print(tok.decode(model.generate(ids, max_new_tokens=400)[0][ids.shape[1]:], skip_special_tokens=True))
+```
+Use it **without a system prompt**, the way it was trained. In our test it did better with no prompt (137) than with one (131).
+
+## Limits
+- It is an AI helper, not the police or a bank. It gives first steps only.
+- No legal or police expert has reviewed its answers yet. Our tests are rule-based checks, not expert grading.
+- The test questions are synthetic.
+- It does not know about scams newer than its training data, and helpline numbers can change. 1930, 112 and cybercrime.gov.in were correct in December 2026.
+- It speaks three languages. Other Indian languages are not supported yet.
+- The free demo page runs on shared GPU time: the first answer can take about 40 seconds, and each visitor has a daily limit.
+
+## Made for
+The HackCulture × Adaption Adaptive Intelligence Challenge, December 2026.

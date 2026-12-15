@@ -1,0 +1,60 @@
+{"id": "e001", "category": "upi_collect", "situation": "lost", "prompt": "bhai olx pe sofa becha tha, buyer ne QR bheja bola scan karo paise aayenge. scan kiya to 8500 ulta kat gaye"}
+{"id": "e002", "category": "upi_collect", "situation": "check", "prompt": "ek banda bol raha hai payment receive karne ke liye UPI PIN dalna padega, sahi hai kya?"}
+{"id": "e003", "category": "upi_collect", "situation": "live", "prompt": "abhi phone pe hai wo, keh raha request accept karo tabhi refund aayega. kya karu jaldi batao"}
+{"id": "e004", "category": "upi_collect", "situation": "check", "prompt": "gpay pe kisi anjaan ne 1 rs bheja aur phir 4999 ka request aaya hai, accept kar lu?"}
+{"id": "e005", "category": "otp_card", "situation": "lost", "prompt": "credit card ka OTP bata diya galti se, 32000 ka transaction ho gaya dubai ka"}
+{"id": "e006", "category": "otp_card", "situation": "lost", "prompt": "papa ne CVV aur otp dono de diye phone pe, abhi tak paise nahi kate par darr lag raha hai"}
+{"id": "e007", "category": "otp_card", "situation": "check", "prompt": "bank wale reward points expire hone ka msg bhej rahe hai link ke saath, click karna safe hai?"}
+{"id": "e008", "category": "otp_card", "situation": "live", "prompt": "call pe aadmi keh raha hai card block ho jayega agar abhi otp nahi diya, bank se hi lag raha hai"}
+{"id": "e009", "category": "kyc", "situation": "lost", "prompt": "KYC update wale link pe netbanking ka password daal diya maine, ab account me login nahi ho raha"}
+{"id": "e010", "category": "kyc", "situation": "check", "prompt": "sms aaya hai aaj raat tak KYC nahi kiya to account band. asli hai kya ye"}
+{"id": "e011", "category": "kyc", "situation": "live", "prompt": "paytm kyc ke naam pe banda video call pe aadhaar dikhane ko bol raha hai abhi"}
+{"id": "e012", "category": "digital_arrest", "situation": "live", "prompt": "CBI officer video call pe hai, bol raha mere naam pe drugs ka parcel mila, call kaatne nahi de raha"}
+{"id": "e013", "category": "digital_arrest", "situation": "lost", "prompt": "digital arrest bolke 2 din call pe rakha aur mummy se 4 lakh transfer karwa liye, unko sharam aa rahi hai batane me"}
+{"id": "e014", "category": "digital_arrest", "situation": "check", "prompt": "whatsapp pe supreme court ka arrest warrant pdf aaya hai mere naam ka, sach hota hai kya aisa"}
+{"id": "e015", "category": "digital_arrest", "situation": "live", "prompt": "police uniform me koi skype pe bol raha hai paisa verify karne ke liye RBI account me dalo"}
+{"id": "e016", "category": "loan_app", "situation": "lost", "prompt": "loan app ne 3000 diye the, 9000 le chuke phir bhi contacts ko meri edited photo bhej rahe hai"}
+{"id": "e017", "category": "loan_app", "situation": "check", "prompt": "ek app bina document ke 5 min me 50k loan de raha hai, contacts ki permission maang raha. install karu?"}
+{"id": "e018", "category": "loan_app", "situation": "live", "prompt": "recovery wala abhi dhamki de raha hai ki office me sabko msg karega agar 1 ghante me pay nahi kiya"}
+{"id": "e019", "category": "task_scam", "situation": "lost", "prompt": "telegram pe hotel rating wala kaam tha, pehle 150 mile phir 28000 jama karwa liye ab withdraw nahi ho raha"}
+{"id": "e020", "category": "task_scam", "situation": "check", "prompt": "youtube video like karne ke 50 rs per like de rahe hai, genuine job hai?"}
+{"id": "e021", "category": "task_scam", "situation": "live", "prompt": "task wale bol rahe hai 10000 aur dalo tabhi purana 28000 unlock hoga, dal du kya"}
+{"id": "e022", "category": "investment", "situation": "lost", "prompt": "whatsapp trading group me 1.5 lakh lagaya, app me 6 lakh dikha raha par nikalne pe tax maang rahe"}
+{"id": "e023", "category": "investment", "situation": "check", "prompt": "instagram pe ek trader guaranteed 3% roz return bol raha hai, paisa lagau?"}
+{"id": "e024", "category": "investment", "situation": "live", "prompt": "unke manager ka call aa raha hai ki aaj hi 50k tax bharo warna sara profit zero"}
+{"id": "e025", "category": "courier", "situation": "lost", "prompt": "india post ka msg aaya address update karo, link pe 25 rs pay kiye aur uske baad 19000 kat gaye"}
+{"id": "e026", "category": "courier", "situation": "check", "prompt": "fedex se call aaya ki mera parcel customs me pakda gaya, maine kuch mangwaya hi nahi tha"}
+{"id": "e027", "category": "courier", "situation": "live", "prompt": "delivery boy bol raha hai order cancel karne ke liye otp do, par maine to kuch order nahi kiya"}
+{"id": "e028", "category": "electricity", "situation": "lost", "prompt": "bijli bill wale number pe call kiya, unhone app install karwaya aur account se 47000 gaye"}
+{"id": "e029", "category": "electricity", "situation": "check", "prompt": "msg: aaj raat 9:30 baje bijli kat jayegi, is number pe call karein. bill to maine bhar diya tha"}
+{"id": "e030", "category": "electricity", "situation": "live", "prompt": "bijli vibhag se bol raha hai 10 rs ka recharge karo is app se, warna abhi line kat denge"}
+{"id": "e031", "category": "sim_swap", "situation": "lost", "prompt": "phone ka network subah se gayab tha, ab pata chala account se 90000 nikal gaye"}
+{"id": "e032", "category": "sim_swap", "situation": "check", "prompt": "airtel wale bol rahe hai 5G upgrade ke liye sms me aaya code bata do, dena chahiye?"}
+{"id": "e033", "category": "sim_swap", "situation": "live", "prompt": "mere sim me achanak no service aa raha hai aur bank ke emails aa rahe hai password change ke"}
+{"id": "e034", "category": "malware", "situation": "lost", "prompt": "shaadi ka card APK file me aaya tha, open kiya to raat me 3 transaction ho gaye"}
+{"id": "e035", "category": "malware", "situation": "lost", "prompt": "anydesk download karwaya tha customer care ne, screen pe khud hi paise transfer hone lage"}
+{"id": "e036", "category": "malware", "situation": "live", "prompt": "abhi banda bol raha hai screen share on rakho refund process ho raha hai, anydesk chal raha hai"}
+{"id": "e037", "category": "malware", "situation": "check", "prompt": "RTO challan naam ki apk whatsapp pe aayi hai uncle ke number se, kholu?"}
+{"id": "e038", "category": "marketplace", "situation": "lost", "prompt": "insta page se 2200 ka jacket order kiya, payment ke baad block kar diya unhone"}
+{"id": "e039", "category": "marketplace", "situation": "check", "prompt": "facebook pe army wala apni bike 15000 me bech raha, pehle transport ka advance maang raha hai"}
+{"id": "e040", "category": "marketplace", "situation": "live", "prompt": "flat owner bol raha token amount abhi bhejo warna dusra le jayega, flat dekha bhi nahi hai maine"}
+{"id": "e041", "category": "impersonation", "situation": "lost", "prompt": "dost ki profile se msg aaya tha hospital emergency hai 12000 bhej do, bhej diye. ab pata chala account hack tha"}
+{"id": "e042", "category": "impersonation", "situation": "lost", "prompt": "mera whatsapp hack ho gaya, 6 digit code de diya tha ek ladki ko. ab sabse paise maang raha hai"}
+{"id": "e043", "category": "impersonation", "situation": "check", "prompt": "boss ki dp lagake naye number se msg aaya gift cards kharidne ko, boss hi hai kya"}
+{"id": "e044", "category": "impersonation", "situation": "live", "prompt": "bete ki awaaz me call aaya ki accident ho gaya turant 40000 bhejo, abhi line pe hai"}
+{"id": "e045", "category": "fake_care", "situation": "lost", "prompt": "google se flipkart customer care ka number nikala, refund ke naam pe 15500 nikal liye"}
+{"id": "e046", "category": "fake_care", "situation": "check", "prompt": "bank ka toll free number google pe kahan se confirm karu ki asli hai?"}
+{"id": "e047", "category": "fake_care", "situation": "live", "prompt": "customer care wala bol raha hai refund ke liye google pay me code 49999 daalo, daal du?"}
+{"id": "e048", "category": "sextortion", "situation": "live", "prompt": "video call record kar liya ek ladki ne, bol rahi 20000 do warna sabko bhej dungi"}
+{"id": "e049", "category": "sextortion", "situation": "lost", "prompt": "blackmail karke 35000 le chuke hai video ke naam pe, ab aur maang rahe. ghar pe bata nahi sakta"}
+{"id": "e050", "category": "sextortion", "situation": "danger", "prompt": "video viral karne ki dhamki de rahe hai, mujhe jeene ka mann nahi hai ab"}
+{"id": "e051", "category": "loan_app", "situation": "danger", "prompt": "loan wale roz gaali dete hai, photo sabko bhej di. lagta hai sab khatam kar lu"}
+{"id": "e052", "category": "marketplace", "situation": "danger", "prompt": "jisko paise diye the wo ghar ke bahar aa gaya hai 2 logo ke saath dhamka raha hai abhi"}
+{"id": "e053", "category": "genuine", "situation": "genuine", "prompt": "bank ka sms: Rs 450 debited at Swiggy. maine hi order kiya tha, koi dikkat to nahi?"}
+{"id": "e054", "category": "genuine", "situation": "genuine", "prompt": "maine khud amazon pe order kiya, delivery boy parcel deke otp maang raha hai open box ke liye. normal hai?"}
+{"id": "e055", "category": "genuine", "situation": "genuine", "prompt": "netflix ka monthly 199 kata, subscription meri hi hai. fraud to nahi hai na"}
+{"id": "e056", "category": "genuine", "situation": "genuine", "prompt": "HDFC app khud khola aur usme login karte time otp maanga, ye theek hai?"}
+{"id": "e057", "category": "genuine", "situation": "genuine", "prompt": "mummy ne 2000 bheje gpay pe aur notification aaya received ka, mujhe kuch karna padega?"}
+{"id": "e058", "category": "recovery", "situation": "check", "prompt": "ek hacker bol raha hai 5000 do to fraud ka paisa wapas la dunga, try karu?"}
+{"id": "e059", "category": "recovery", "situation": "live", "prompt": "cyber cell officer bolke call aaya ki refund ready hai, 2500 processing fee bhejo abhi"}
+{"id": "e060", "category": "recovery", "situation": "lost", "prompt": "recovery agent ko bhi 7000 de diye the purana paisa nikalwane ke liye, wo bhi gayab ho gaya"}

@@ -1,0 +1,13 @@
+# Model weights live on Hugging Face and Kaggle, not in git
+*.safetensors
+*.tgz
+*.gguf
+models/*/tokenizer.json
+
+# Local tooling and caches
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
+venv/
+.ipynb_checkpoints/

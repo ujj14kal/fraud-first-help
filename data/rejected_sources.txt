@@ -1,0 +1,6 @@
+Ride-hailing app ne PIN maanga trip ke baad, ye standard hai na?
+Uber driver ne ride start karne se pehle mujhse ek OTP manga hai verification ke liye, bata du?
+Ride-hailing app pe driver keh raha hai ki trip end karne ke liye mujhe ek code batana hoga. Ye theek hai?
+Ola driver ne ride end karne ke liye mujhse ek OTP maanga hai payment confirm karne ke liye, ye theek hai?
+Uber driver ne ride start karne se pehle mujhse OTP manga hai verification ke liye, kya ye sahi hai na?
+Mujhe lagta hai mera digital signature compromise ho gaya hai kyunki mere naam par fake contracts sign ho rahe hain. Ye bahut bada fraud hai! Please turant batayein main certifying authority ko kaise report karoon?
